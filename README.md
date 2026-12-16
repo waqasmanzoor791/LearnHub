@@ -38,3 +38,4 @@ The frontend reads the API origin from `VITE_API_URL` (defaults to `http://local
 - Students browse, enroll, view all enrolled courses and update their progress.
 - Run `npm run build` to generate `frontend/dist`, then `npm run start:production` to serve the built React app and API together.
 - Set `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` as environment variables on the deployment host. Never commit real secrets or production database credentials.
+- The Render Blueprint uses its Free web-service plan to avoid a recurring service charge. Free services can spin down when idle, take about a minute to wake, and have ephemeral local storage; use MongoDB Atlas for persistent application data.

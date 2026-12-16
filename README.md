@@ -32,7 +32,7 @@ The frontend reads the API origin from `VITE_API_URL` (defaults to `http://local
 
 ## Roles and deployment
 
-- Public registration creates a `student` or `instructor` account. Admin access is seeded from `ADMIN_EMAIL` and `ADMIN_PASSWORD` using `npm run seed:admin`.
+- Public registration creates a `student` or `instructor` account. Admin access is seeded from `ADMIN_EMAIL` and `ADMIN_PASSWORD` at server startup (and can also be seeded manually using `npm run seed:admin`).
 - Admins manage users and courses and view platform analytics.
 - Instructors create, edit, delete courses and add lesson titles/URLs.
 - Students browse, enroll, view all enrolled courses and update their progress.

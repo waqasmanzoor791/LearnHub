@@ -9,6 +9,7 @@ const authRoutes = require('./routes/authRoutes');
 const courseRoutes = require('./routes/courseRoutes');
 const enrollmentRoutes = require('./routes/enrollmentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const ensureAdmin = require('./seedAdmin');
 
 const app = express();
 const clientOrigin = process.env.CLIENT_ORIGIN || (process.env.NODE_ENV === 'production' ? null : 'http://localhost:5173');
@@ -45,7 +46,14 @@ app.use((error, _req, res, _next) => {
 
 const port = process.env.PORT || 5000;
 connectDB()
-  .then(() => app.listen(port, () => console.log(`LearnHub API listening on http://localhost:${port}`)))
+  .then(async () => {
+    if (process.env.ADMIN_PASSWORD) {
+      await ensureAdmin();
+    } else if (process.env.NODE_ENV === 'production') {
+      throw new Error('ADMIN_PASSWORD is required in production.');
+    }
+    app.listen(port, () => console.log(`LearnHub API listening on http://localhost:${port}`));
+  })
   .catch((error) => {
     console.error(`Database connection failed: ${error.message}`);
     process.exit(1);

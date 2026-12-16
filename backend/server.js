@@ -11,7 +11,8 @@ const enrollmentRoutes = require('./routes/enrollmentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
+const clientOrigin = process.env.CLIENT_ORIGIN || (process.env.NODE_ENV === 'production' ? null : 'http://localhost:5173');
+if (clientOrigin) app.use(cors({ origin: clientOrigin }));
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (_req, res) => {

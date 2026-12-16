@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LearnHub Project Submission Report</title>
+  <style>
+    @page { size: Letter; margin: 0.62in; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #202720; font: 10pt/1.45 "Segoe UI", Arial, sans-serif; }
+    h1, h2, h3 { margin: 0 0 10px; line-height: 1.15; }
+    h1 { font-size: 32pt; letter-spacing: -1px; }
+    h2 { font-size: 20pt; }
+    h3 { font-size: 12pt; margin-top: 16px; }
+    p { margin: 6px 0 12px; }
+    .cover { min-height: 9.2in; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+    .brand { color: #4b6b4d; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+    .eyebrow { color: #587456; font-size: 9pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .muted { color: #69736b; }
+    .pill { display: inline-block; padding: 5px 9px; margin: 3px 4px 3px 0; border-radius: 12px; background: #e8eee2; color: #3d5a40; font-size: 8pt; font-weight: 700; }
+    .summary { border-left: 4px solid #9cbd6c; padding: 12px 16px; margin: 16px 0; background: #f3f5ef; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card { padding: 12px; border: 1px solid #e1e6dd; background: #fff; }
+    .screen { page-break-before: always; }
+    .screen img { display: block; width: auto; max-width: 100%; max-height: 7.65in; margin: 12px auto 0; object-fit: contain; border: 1px solid #dfe4dc; }
+    .screen.wide img { width: 100%; }
+    figure { margin: 0; }
+    figcaption { margin-top: 8px; text-align: center; color: #687368; font-size: 9pt; }
+    .code-page { page-break-before: always; }
+    pre { margin: 8px 0 15px; padding: 12px; border-radius: 4px; overflow-wrap: anywhere; white-space: pre-wrap; background: #202720; color: #eef4e9; font: 8.5pt/1.4 Consolas, "Courier New", monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 9pt; }
+    th { color: #fff; background: #4b6b4d; text-align: left; }
+    th, td { padding: 7px 8px; border: 1px solid #dfe4dc; vertical-align: top; }
+    tr:nth-child(even) td { background: #f5f7f2; }
+    .pass { color: #285d34; font-weight: 700; }
+    .notice { padding: 10px 12px; background: #fff4e3; border-left: 4px solid #d39a43; }
+    .footer { margin-top: 18px; padding-top: 7px; border-top: 1px solid #dfe4dc; color: #7a847b; font-size: 8pt; }
+    ul, ol { margin: 5px 0 12px; padding-left: 21px; }
+    li { margin: 3px 0; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="brand">LearnHub / Project submission</div>
+      <p class="eyebrow">MERN learning platform</p>
+      <h1>Learn, teach,<br>and grow together.</h1>
+      <p class="muted">Authentication, role-based access, course management, and multi-course enrollment.</p>
+      <div>
+        <span class="pill">React</span><span class="pill">Node.js / Express</span>
+        <span class="pill">MongoDB / Mongoose</span><span class="pill">JWT</span>
+        <span class="pill">bcrypt</span>
+      </div>
+      <div class="summary">
+        <strong>Verification summary</strong><br>
+        Production frontend build completed. The Express application served the built React app,
+        and API health reported MongoDB connected. Fifteen API flow checks passed.
+      </div>
+      <div class="split">
+        <div class="card"><strong>Local production preview</strong><br>http://localhost:5000/</div>
+        <div class="card"><strong>Health endpoint</strong><br>http://localhost:5000/api/health</div>
+      </div>
+      <p class="notice"><strong>Submission status:</strong> The application is verified locally, but it has not been published to GitHub or a public hosting provider. A repository destination and hosting account are needed for public links.</p>
+    </div>
+    <div>
+      <figure><img src="01-home.png" style="width:100%;max-height:3.2in;object-fit:cover;object-position:top;border:1px solid #dfe4dc" alt="LearnHub home page"><figcaption>Running LearnHub production build</figcaption></figure>
+      <div class="footer">Prepared 17 December 2026 · Project overview, screenshots, code highlights, and test evidence</div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">01 / Project overview</p>
+    <h2>Features and setup</h2>
+    <div class="split">
+      <div class="card"><h3>Student</h3><ul><li>Browse and search courses</li><li>Enroll in multiple courses</li><li>Review enrolled courses and progress</li></ul></div>
+      <div class="card"><h3>Instructor</h3><ul><li>Create, update, and remove owned courses</li><li>Add lesson titles and URLs</li><li>View courses in the teaching dashboard</li></ul></div>
+      <div class="card"><h3>Admin</h3><ul><li>Manage users and roles</li><li>Manage courses</li><li>View user, course, and enrollment counts</li></ul></div>
+      <div class="card"><h3>Security</h3><ul><li>JWT bearer-token authentication</li><li>bcrypt password hashing</li><li>Server-side role/ownership checks</li><li>Environment-based secrets; .env ignored by Git</li></ul></div>
+    </div>
+    <h3>Local installation</h3>
+    <ol>
+      <li>Install Node.js 20+ and MongoDB, or provision MongoDB Atlas.</li>
+      <li>Copy <code>backend/.env.example</code> to <code>backend/.env</code>; set a private <code>JWT_SECRET</code> and database URI.</li>
+      <li>Run <code>npm install</code>, then <code>npm run install:all</code>.</li>
+      <li>Run <code>npm run dev</code> for local development; <code>npm run build</code> builds the frontend.</li>
+      <li>For production preview, run <code>npm run start:production</code>. Seed an administrator with <code>npm run seed:admin</code>.</li>
+    </ol>
+    <p><strong>Technologies:</strong> React 18, React Router, Vite, Axios, Express 4, Mongoose, MongoDB, jsonwebtoken, bcryptjs, and dotenv.</p>
+    <p><strong>Project setup guide:</strong> <code>README.md</code> at the project root.</p>
+    <p class="notice"><strong>Public links:</strong> No GitHub remote or public deployment URL is configured yet. The local URL above only works on the development machine.</p>
+  </section>
+
+  <section class="screen">
+    <p class="eyebrow">02 / Authentication</p>
+    <h2>Login screen</h2>
+    <figure><img src="02-login.png" alt="LearnHub login page"><figcaption>JWT login form; successful login routes users according to their assigned role.</figcaption></figure>
+  </section>
+
+  <section class="screen">
+    <p class="eyebrow">03 / Student experience</p>
+    <h2>My learning dashboard</h2>
+    <figure><img src="03-student-dashboard.png" alt="Student dashboard showing enrolled courses"><figcaption>Student account displaying multiple enrolled courses in My learning.</figcaption></figure>
+  </section>
+
+  <section class="screen">
+    <p class="eyebrow">04 / Admin experience</p>
+    <h2>Admin dashboard</h2>
+    <figure><img src="04-admin-dashboard.png" alt="Admin dashboard and analytics"><figcaption>Admin-only analytics and management. Email addresses were blurred for this report.</figcaption></figure>
+  </section>
+
+  <section class="screen">
+    <p class="eyebrow">05 / Route protection</p>
+    <h2>Unauthenticated access is redirected</h2>
+    <figure><img src="05-protected-admin-redirect.png" alt="Redirect to login for protected admin route"><figcaption>Opening <code>/admin</code> without a valid local session redirects to the login page.</figcaption></figure>
+  </section>
+
+  <section class="screen">
+    <p class="eyebrow">06 / Enrollment</p>
+    <h2>Enrollment confirmed end to end</h2>
+    <figure><img src="06-enrollment-course.png" alt="Course page with enrollment confirmation"><figcaption>Course detail confirms enrollment and provides a link to My learning.</figcaption></figure>
+  </section>
+
+  <section class="screen">
+    <p class="eyebrow">07 / API and runtime</p>
+    <h2>Health endpoint</h2>
+    <figure><img src="07-api-health.png" alt="API health endpoint response"><figcaption><code>GET /api/health</code> returned <code>{"status":"ok","database":"connected"}</code>.</figcaption></figure>
+    <p class="summary"><strong>Production build:</strong> <code>npm run build</code> completed successfully with Vite. <strong>Production preview:</strong> the built app loaded from the Express server at <code>http://localhost:5000/</code>.</p>
+  </section>
+
+  <section class="code-page">
+    <p class="eyebrow">08 / Important code sections</p>
+    <h2>Authentication and authorization</h2>
+    <h3>Password hashing and JWT signing — <code>backend/controllers/authController.js</code></h3>
+    <pre>password: await bcrypt.hash(password, 12)
+
+function makeToken(user) {
+  return jwt.sign(
+    { id: user.id },
+    process.env.JWT_SECRET,
+    { expiresIn: '7d' }
+  );
+}</pre>
+    <h3>Role middleware — <code>backend/middleware/auth.js</code></h3>
+    <pre>function allowRoles(...roles) {
+  return (req, res, next) =&gt; {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res.status(403).json({
+        message: 'You do not have permission to perform this action.'
+      });
+    }
+    next();
+  };
+}</pre>
+    <h3>Enrollment uniqueness and progress — <code>backend/models/Enrollment.js</code></h3>
+    <pre>const enrollmentSchema = new mongoose.Schema({
+  student: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  course: { type: mongoose.Schema.Types.ObjectId, ref: 'Course', required: true },
+  progress: { type: Number, min: 0, max: 100, default: 0 }
+});
+
+enrollmentSchema.index({ student: 1, course: 1 }, { unique: true });</pre>
+    <h3>Protected frontend route — <code>frontend/src/components/ProtectedRoute.jsx</code></h3>
+    <pre>if (!user) return &lt;Navigate to="/login" replace /&gt;;
+const allowed = allowedRoles || (role ? [role] : null);
+if (allowed &amp;&amp; !allowed.includes(user.role)) {
+  const destination = user.role === 'admin' ? '/admin' : '/dashboard';
+  return &lt;Navigate to={destination} replace /&gt;;
+}</pre>
+  </section>
+
+  <section class="code-page">
+    <p class="eyebrow">09 / API testing evidence</p>
+    <h2>End-to-end API checks</h2>
+    <p>Tests were run against the local production server and connected MongoDB. Temporary CRUD data was removed after its test. Test credentials and tokens are intentionally not included.</p>
+    <table>
+      <thead><tr><th>Result</th><th>Flow</th><th>HTTP / outcome</th></tr></thead>
+      <tbody>
+        <tr><td class="pass">PASS</td><td>API health and MongoDB readiness</td><td>200</td></tr>
+        <tr><td class="pass">PASS</td><td>Student registration</td><td>201</td></tr>
+        <tr><td class="pass">PASS</td><td>Student login</td><td>200</td></tr>
+        <tr><td class="pass">PASS</td><td>Invalid login rejected</td><td>401</td></tr>
+        <tr><td class="pass">PASS</td><td>Unauthenticated admin route rejected</td><td>401</td></tr>
+        <tr><td class="pass">PASS</td><td>Admin login and analytics</td><td>200</td></tr>
+        <tr><td class="pass">PASS</td><td>Student blocked from instructor course API</td><td>403</td></tr>
+        <tr><td class="pass">PASS</td><td>Instructor login</td><td>200</td></tr>
+        <tr><td class="pass">PASS</td><td>Instructor creates course</td><td>201</td></tr>
+        <tr><td class="pass">PASS</td><td>Instructor updates own course</td><td>200</td></tr>
+        <tr><td class="pass">PASS</td><td>Instructor deletes own course</td><td>200</td></tr>
+        <tr><td class="pass">PASS</td><td>Student enrollment</td><td>200</td></tr>
+        <tr><td class="pass">PASS</td><td>Student GET /my-courses</td><td>200; enrolled course returned</td></tr>
+        <tr><td class="pass">PASS</td><td>Student dashboard with existing multiple enrollments</td><td>3 courses returned</td></tr>
+        <tr><td class="pass">PASS</td><td>Admin analytics endpoint</td><td>200</td></tr>
+      </tbody>
+    </table>
+    <div class="summary"><strong>16 checks passed; 0 failures.</strong> Includes health, authentication/registration, invalid credentials, role rejection, instructor CRUD, enrollment, a multi-course student dashboard, and admin analytics.</div>
+    <p class="muted">Full sanitized console evidence is provided in <code>submission-evidence/api-test-results.txt</code>.</p>
+    <div class="footer">LearnHub · Local production verification. Repository publication and public hosting remain pending destination access.</div>
+  </section>
+</body>
+</html>

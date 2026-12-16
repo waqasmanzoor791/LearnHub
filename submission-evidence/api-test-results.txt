@@ -1,0 +1,18 @@
+﻿PASS | API health and MongoDB readiness | HTTP 200
+PASS | Student registration | HTTP 201
+PASS | Student login | HTTP 200
+PASS | Invalid login rejected | HTTP 401
+PASS | Admin route requires authentication | HTTP 401
+PASS | Admin login | HTTP 200
+PASS | Student blocked from instructor course API | HTTP 403
+PASS | Instructor login | HTTP 200
+PASS | Instructor creates course | HTTP 201
+PASS | Instructor updates course | HTTP 200
+PASS | Instructor deletes own course | HTTP 200
+PASS | Student enrollment | HTTP 200
+PASS | Student my-courses endpoint | HTTP 200
+PASS | Enrolled course results include course data | 1 record(s)
+PASS | Admin analytics endpoint | HTTP 200
+PASS | Existing student dashboard lists multiple enrolled courses | 3 courses
+Total: 16 checks; failures: 0
+

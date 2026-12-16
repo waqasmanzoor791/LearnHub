@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+LearnHub-Submission.zip
+submission-evidence/edge-temp-profile/
